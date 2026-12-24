@@ -9,7 +9,7 @@ services:
       ES_URL: ${ES_URL:?Set ES_URL in .env}
       ES_API_KEY: ${ES_API_KEY:?Set ES_API_KEY in .env}
     ports:
-      - "${MCP_BIND_IP:-127.0.0.1}:${MCP_PORT:-18080}:8080"
+      - "${MCP_BIND_IP:-127.0.0.1}:${MCP_PORT:-9400}:8080"
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/ping', timeout=3).close()"]
       interval: 5s

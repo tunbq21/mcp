@@ -10,7 +10,7 @@ Giải nén ZIP, vào thư mục `elasticsearch-mcp-standalone` và chạy `bash
 ES_URL=https://elasticsearch.example.internal:9200
 ES_API_KEY=<encoded API key của Elasticsearch>
 MCP_BIND_IP=10.20.30.40
-MCP_PORT=18080
+MCP_PORT=9400
 ```
 
 Thay `10.20.30.40` bằng IP riêng hoặc IP VPN thực tế trên **server MCP** mà **server VectorLane** truy cập được. Dùng API key chỉ có quyền đọc và xem metadata của các index cần tra cứu. Chạy lại `bash install.sh` để nạp Docker image và khởi động service.
@@ -21,10 +21,10 @@ Endpoint dùng API key chung đã cấu hình trong MCP. Giới hạn cổng t�
 
 1. Mở **MCP Servers → Add server**.
 2. Đặt tên `elasticsearch`, chọn loại **MCP** (Streamable HTTP).
-3. Nhập URL `http://10.20.30.40:18080/mcp` hoặc URL HTTPS của reverse proxy kèm đường dẫn `/mcp`.
+3. Nhập URL `http://10.20.30.40:9400/mcp` hoặc URL HTTPS của reverse proxy kèm đường dẫn `/mcp`.
 4. Lưu và xem trạng thái **Online**. Từ MCP Playground, chọn `get_mappings` hoặc `search` và chạy trên một index mà API key được phép đọc.
 
-Kiểm tra đường mạng từ phía VectorLane bằng `curl -fsS http://10.20.30.40:18080/ping`. `Ready` xác nhận MCP có thể nhận kết nối. Một truy vấn qua Playground xác nhận thêm kết nối và quyền đọc Elasticsearch.
+Kiểm tra đường mạng từ phía VectorLane bằng `curl -fsS http://10.20.30.40:9400/ping`. `Ready` xác nhận MCP có thể nhận kết nối. Một truy vấn qua Playground xác nhận thêm kết nối và quyền đọc Elasticsearch.
 
 ## Vận hành
 
