@@ -10,4 +10,4 @@ fi
 chmod 600 .env
 exec ./runtime/bin/node --env-file=.env ./runtime/app/index.js --http \
   --host "$(./runtime/bin/node --env-file=.env -p 'process.env.MCP_BIND_IP || "127.0.0.1"')" \
-  --port "$(./runtime/bin/node --env-file=.env -p 'process.env.MCP_PORT || "3000"')"
+  --port "$(./runtime/bin/node --env-file=.env -p 'process.env.MCP_PORT || "9300"')"

@@ -6,9 +6,9 @@ services:
     restart: unless-stopped
     network_mode: host
     env_file: .env
-    command: ["--http", "--host", "${MCP_BIND_IP:-127.0.0.1}", "--port", "${MCP_PORT:-3000}"]
+    command: ["--http", "--host", "${MCP_BIND_IP:-127.0.0.1}", "--port", "${MCP_PORT:-9300}"]
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://'+(process.env.MCP_BIND_IP||'127.0.0.1')+':'+(process.env.MCP_PORT||3000)+'/health').then(r=>{if(!r.ok) process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+      test: ["CMD", "node", "-e", "fetch('http://'+(process.env.MCP_BIND_IP||'127.0.0.1')+':'+(process.env.MCP_PORT||9300)+'/health').then(r=>{if(!r.ok) process.exitCode=1}).catch(()=>{process.exitCode=1})"]
       interval: 5s
       timeout: 4s
       retries: 12
