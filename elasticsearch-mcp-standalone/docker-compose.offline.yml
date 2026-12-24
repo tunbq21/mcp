@@ -1,0 +1,17 @@
+name: elasticsearch-mcp-standalone
+services:
+  mcp:
+    image: elasticsearch-mcp-offline:local
+    pull_policy: never
+    restart: unless-stopped
+    command: ["http", "--address", "0.0.0.0:8080", "--allow-anonymous"]
+    environment:
+      ES_URL: ${ES_URL:?Set ES_URL in .env}
+      ES_API_KEY: ${ES_API_KEY:?Set ES_API_KEY in .env}
+    ports:
+      - "${MCP_BIND_IP:-127.0.0.1}:${MCP_PORT:-18080}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/ping', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
