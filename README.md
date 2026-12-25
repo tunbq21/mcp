@@ -14,4 +14,4 @@ Giải nén ZIP trên máy đích để lấy Docker image TAR và bộ cài. Đ
 
 ## Phân cổng 9000–10000
 
-Dynatrace MCP **9300**, Elasticsearch MCP **9400**, VectorLane UI **9500**, VectorLane MCP **9501**. [Mẫu .env và hướng dẫn VectorLane](vectorlane/README.md).
+Dynatrace MCP **9300**, Elasticsearch MCP **9400**.
